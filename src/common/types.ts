@@ -1,12 +1,17 @@
-export interface Book {
+import { GENRE, STATUS } from './constants/enums';
+
+export interface BookShape {
+  id?: number;
   title: string;
   author: string;
-  genre?: string[];
-  status: Status;
-  bookmark?: number;
-  cover?: string; 
-};
+  genre: GENRE[];
+  cover?: string;
+  category: LibraryCategory;
+}
 
-export type Status = 'Ready to Start' | 'Finished' | 'In progress' | 'Next';
+export interface ShelfBookShape extends BookShape {
+  status: STATUS;
+  bookmark?: number;
+}
 
 export type LibraryCategory = 'bookshelf' | 'wishlist';

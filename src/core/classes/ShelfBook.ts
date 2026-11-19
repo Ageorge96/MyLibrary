@@ -2,19 +2,19 @@ import { GENRE, STATUS } from '@common/constants/enums';
 import { Book } from './Book';
 
 export class ShelfBook extends Book {
-  private status: STATUS;
+  status: STATUS;
   bookmark: number;
 
   constructor(
     id: number,
-    isbn: number,
     title: string,
     author: string,
     genre: GENRE[],
     status: STATUS,
-    cover: string,
+    cover?: string,
+    // isbn?: number,
   ) {
-    super(id, isbn, title, author, genre, cover, 'bookshelf');
+    super(id, title, author, genre, 'bookshelf', cover);
     this.status = status;
     this.bookmark = 0;
   }
@@ -23,7 +23,6 @@ export class ShelfBook extends Book {
     const baseDetails = super.itemDetails;
     return {
       ...baseDetails,
-      genre: this.genre,
       status: this.status,
       bookmark: this.bookmark,
     };
