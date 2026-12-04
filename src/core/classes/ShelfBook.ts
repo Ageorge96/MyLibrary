@@ -1,5 +1,5 @@
-import { GENRE, STATUS } from "@common/constants/enums";
-import { Book } from "./book";
+import { GENRE, STATUS } from '@common/constants/enums';
+import { Book } from './Book';
 
 export class ShelfBook extends Book {
   private status: STATUS;

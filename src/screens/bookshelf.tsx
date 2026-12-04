@@ -6,7 +6,7 @@ import { BookshelfStackParamList } from '../navigation/navigation.types';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppColors } from '../common/themes';
 import { IconButton } from '@common/components/icon-button';
-import { ShelfBook } from '@classes/shelf-book';
+import { ShelfBook } from '@classes/ShelfBook';
 
 type BookshelfNavigationProp = NativeStackNavigationProp<
   BookshelfStackParamList,
@@ -22,13 +22,13 @@ export function BookshelfScreen() {
 
   return (
     <View style={themedStyles.container}>
-        <View style={themedStyles.searchContainer}>
-          <TextInput style={themedStyles.input} />
-          <IconButton icon="funnel" />
-        </View>
-        <View style={themedStyles.border} />
+      <View style={themedStyles.searchContainer}>
+        <TextInput style={themedStyles.input} />
+        <IconButton icon="funnel" />
+      </View>
+      <View style={themedStyles.border} />
       <BookshelfList books={mockBooks} />
-      <View style={{position: 'absolute', right: 24, bottom: 24}} >
+      <View style={{ position: 'absolute', right: 24, bottom: 24 }}>
         <IconButton icon="plus" onPress={() => navigation.navigate('Add')} />
       </View>
     </View>

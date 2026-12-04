@@ -6,7 +6,7 @@ import { useNavigation, useTheme } from '@react-navigation/native';
 import { styles } from './styles';
 import { Button } from '@components/button';
 import { useForm } from 'react-hook-form';
-import { ShelfBook } from '../../core/classes/shelf-book';
+import { ShelfBook } from '../../core/classes/ShelfBook';
 import {
   AddBookData,
   AddBookPages,

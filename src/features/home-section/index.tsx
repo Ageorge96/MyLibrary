@@ -1,7 +1,7 @@
 import { BookCard } from '@components/book-card';
 import { FlatList, Text, View } from 'react-native';
 import { styles } from './styles';
-import { ShelfBook } from '@classes/shelf-book';
+import { ShelfBook } from '@classes/ShelfBook';
 
 interface HomeSectionProps {
   title: string;

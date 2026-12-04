@@ -3,9 +3,9 @@ import { MultiSelect } from 'react-native-element-dropdown';
 import { GENRE, STATUS } from '@common/constants/enums';
 import { useTheme } from '@react-navigation/native';
 import { styles } from './styles';
-import { InputField } from '@components/input-field';
+import { TextInput } from '@components/text-input';
 import { Controller } from 'react-hook-form';
-import { DropDown } from '@components/drop-downs'
+import { DropDown } from '@components/drop-downs';
 import { FormPageProps } from './types';
 
 const genreOptions = Object.values(GENRE).map(value => {
@@ -27,7 +27,7 @@ export function DetailsFormPage({ control }: FormPageProps) {
         name="title"
         rules={{ required: true }}
         render={({ field: { onChange, value } }) => (
-          <InputField label="Title" value={value} onChangeText={onChange} />
+          <TextInput label="Title" value={value} onChangeText={onChange} />
         )}
       />
       <Controller
@@ -35,7 +35,7 @@ export function DetailsFormPage({ control }: FormPageProps) {
         name="author"
         rules={{ required: true }}
         render={({ field: { onChange, value } }) => (
-          <InputField label="Author" value={value} onChangeText={onChange} />
+          <TextInput label="Author" value={value} onChangeText={onChange} />
         )}
       />
 
@@ -50,7 +50,6 @@ export function DetailsFormPage({ control }: FormPageProps) {
               placeholder="Select genre/s"
               placeholderStyle={themedStyles.dropDownText}
               value={value}
-
               onChange={onChange}
               labelField={'label'}
               valueField={'value'}
@@ -66,11 +65,17 @@ export function DetailsFormPage({ control }: FormPageProps) {
         )}
       />
 
-      <Controller 
+      <Controller
         control={control}
         name="status"
-        render={({field: { onChange, value }}) => (
-          <DropDown label='Status' placeholder='Select Status' data={statusOptions} onChange={onChange} value={value} />
+        render={({ field: { onChange, value } }) => (
+          <DropDown
+            label="Status"
+            placeholder="Select Status"
+            data={statusOptions}
+            onChange={onChange}
+            value={value}
+          />
         )}
       />
 
@@ -78,7 +83,7 @@ export function DetailsFormPage({ control }: FormPageProps) {
         control={control}
         name="bookmark"
         render={({ field: { onChange, value } }) => (
-          <InputField
+          <TextInput
             label="Bookmark"
             value={value}
             onChangeText={onChange}
@@ -86,7 +91,6 @@ export function DetailsFormPage({ control }: FormPageProps) {
             keyboardType="numeric"
           />
         )}
-        
       />
     </View>
   );

@@ -2,9 +2,9 @@ import { View } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { styles } from './styles';
 import { Controller } from 'react-hook-form';
-import { FormPageProps } from '.';
-import { InputField } from '@common/components/input-field';
+import { TextInput } from '@common/components/text-input';
 import { Cover } from '@common/components/cover';
+import { FormPageProps } from './types';
 
 export function CoverFormPage({ control }: FormPageProps) {
   const { colors } = useTheme();
@@ -20,7 +20,7 @@ export function CoverFormPage({ control }: FormPageProps) {
             <View style={themedStyles.coverView}>
               <Cover src={value} />
             </View>
-            <InputField label="Cover" onChangeText={onChange} />
+            <TextInput label="Cover" onChangeText={onChange} />
           </>
         )}
       />

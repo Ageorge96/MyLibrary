@@ -3,7 +3,7 @@ import { FlatList, Text, View } from 'react-native';
 import { styles } from './styles';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useTheme } from '@react-navigation/native';
-import { ShelfBook } from '@classes/shelf-book';
+import { ShelfBook } from '@classes/ShelfBook';
 
 interface BookshelfListProps {
   books: ShelfBook[];
@@ -33,7 +33,7 @@ export function BookshelfList({ books }: BookshelfListProps) {
             justifyContent: 'center',
           }}
         >
-          <Text style={{fontSize: 24}} >Your Bookshelf is empty</Text>
+          <Text style={{ fontSize: 24 }}>Your Bookshelf is empty</Text>
         </View>
       )}
     </View>

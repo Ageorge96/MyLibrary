@@ -1,6 +1,6 @@
-import { GENRE, STATUS } from "@common/constants/enums";
-import { Book } from "./book";
-import { ShelfBook } from "./shelf-book";
+import { GENRE, STATUS } from '@common/constants/enums';
+import { Book } from './Book';
+import { ShelfBook } from './ShelfBook';
 
 export class WishlistBook extends Book {
   readonly publisher: string;

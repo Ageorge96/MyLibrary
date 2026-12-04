@@ -2,7 +2,7 @@ import { Text, View } from 'react-native';
 import { styles } from './styles';
 import { useTheme } from '@react-navigation/native';
 import { Cover } from '../cover';
-import { ShelfBook } from '@classes/shelf-book';
+import { ShelfBook } from '@classes/ShelfBook';
 
 interface BookCardProps {
   book: ShelfBook;

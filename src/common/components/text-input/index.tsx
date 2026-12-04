@@ -1,12 +1,17 @@
 import { useTheme } from '@react-navigation/native';
-import { Text, TextInput, TextInputProps, View } from 'react-native';
+import {
+  Text,
+  TextInput as RNTextInput,
+  TextInputProps as RNTextInputProps,
+  View,
+} from 'react-native';
 import { styles } from './styles';
 
-interface InputFieldProps extends TextInputProps {
+export interface TextInputProps extends RNTextInputProps {
   label: string;
 }
 
-export function InputField(props: InputFieldProps) {
+export function TextInput(props: TextInputProps) {
   const { label } = props;
   const { colors } = useTheme();
   const themedStyles = styles(colors);
@@ -14,7 +19,7 @@ export function InputField(props: InputFieldProps) {
   return (
     <View style={themedStyles.inputContainer}>
       <Text style={themedStyles.inputLabel}>{label}</Text>
-      <TextInput style={themedStyles.input} {...props} />
+      <RNTextInput style={themedStyles.input} {...props} />
     </View>
   );
 }

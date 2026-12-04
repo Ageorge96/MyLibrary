@@ -2,10 +2,10 @@ import { Text, View } from 'react-native';
 import { styles } from './styles';
 import { Cover } from '../cover';
 import { useTheme } from '@react-navigation/native';
-import { ShelfBook } from '@classes/shelf-book';
+import { ShelfBook } from '@classes/ShelfBook';
 
 interface ShelfItemProps {
-  book: ShelfBook
+  book: ShelfBook;
 }
 
 export function ShelfItem({ book }: ShelfItemProps) {
@@ -22,10 +22,16 @@ export function ShelfItem({ book }: ShelfItemProps) {
       </View>
       <View style={themedStyles.shelfItemContent}>
         <View>
-          <Text style={themedStyles.shelfItemTitle} numberOfLines={1}>{title}</Text>
-          <Text style={themedStyles.shelfItemAuthor} numberOfLines={1}>By {author}</Text>
+          <Text style={themedStyles.shelfItemTitle} numberOfLines={1}>
+            {title}
+          </Text>
+          <Text style={themedStyles.shelfItemAuthor} numberOfLines={1}>
+            By {author}
+          </Text>
         </View>
-        <Text style={themedStyles.shelfItemText} numberOfLines={1}>Genre: {genre}</Text>
+        <Text style={themedStyles.shelfItemText} numberOfLines={1}>
+          Genre: {genre}
+        </Text>
         <Text style={themedStyles.shelfItemText}>Status: {status}</Text>
       </View>
     </View>

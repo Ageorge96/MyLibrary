@@ -1,7 +1,7 @@
 import { Book } from '../types';
 import { faker } from '@faker-js/faker';
 import { getRandomNumber } from '../utils';
-import { ShelfBook } from '../../core/classes/shelf-book';
+import { ShelfBook } from '../../core/classes/ShelfBook';
 
 export function getMockBooks(n: number = 1): Book | Book[] {
   if (n === 1) {
