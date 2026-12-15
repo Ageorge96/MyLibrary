@@ -16,7 +16,7 @@ export function HomeSection({ title, books }: HomeSectionProps) {
         data={books}
         renderItem={item => <BookCard book={item.item} />}
         ItemSeparatorComponent={<View style={styles.itemSeparator} />}
-        keyExtractor={item => item.title}
+        keyExtractor={item => item.itemDetails.id.toString()}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.contentContainer}
         horizontal

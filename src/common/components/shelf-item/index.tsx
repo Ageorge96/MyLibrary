@@ -30,7 +30,7 @@ export function ShelfItem({ book }: ShelfItemProps) {
           </Text>
         </View>
         <Text style={themedStyles.shelfItemText} numberOfLines={1}>
-          Genre: {genre}
+          Genre: {genre.join(', ')}
         </Text>
         <Text style={themedStyles.shelfItemText}>Status: {status}</Text>
       </View>

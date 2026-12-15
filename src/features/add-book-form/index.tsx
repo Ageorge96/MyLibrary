@@ -6,13 +6,15 @@ import { useNavigation, useTheme } from '@react-navigation/native';
 import { styles } from './styles';
 import { Button } from '@components/button';
 import { useForm } from 'react-hook-form';
-import { ShelfBook } from '../../core/classes/ShelfBook';
 import {
   AddBookData,
   AddBookPages,
   BookshelfNavigationProp,
   FormPageProps,
 } from './types';
+import { useAppDispatch } from '../../core/store/hooks';
+import { addBook } from '../../core/store/library-slice';
+import { ShelfBookShape } from '@common/types';
 
 const addBookScreens: Record<AddBookPages, ComponentType<FormPageProps>> = {
   details: DetailsFormPage,
@@ -24,6 +26,8 @@ export function AddBookForm() {
   const themedStyles = styles(colors);
   const navigation = useNavigation<BookshelfNavigationProp>();
   const [page, setPage] = useState<AddBookPages>('details');
+  const dispatch = useAppDispatch();
+
   const { control, handleSubmit } = useForm<AddBookData>({
     defaultValues: {
       title: '',
@@ -40,12 +44,21 @@ export function AddBookForm() {
     author,
     genre,
     status,
-    bookmark,
+    bookmark = 0,
     cover,
   }: AddBookData) => {
-    const newBook = new ShelfBook(8, 1234, title, author, genre, status, cover);
-    newBook.editBookmark(bookmark);
-    console.log(newBook.itemDetails);
+    const newBook: ShelfBookShape = {
+      title,
+      author,
+      genre,
+      status,
+      bookmark,
+      cover,
+      category: 'bookshelf',
+    }; //new ShelfBook(8, 1234, title, author, genre, status, cover);
+    // newBook.editBookmark(bookmark);
+    console.log(newBook);
+    dispatch(addBook(newBook));
     navigation.goBack();
   };
 

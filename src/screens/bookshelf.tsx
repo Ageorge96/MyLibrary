@@ -1,11 +1,12 @@
 import { StyleSheet, TextInput, View } from 'react-native';
-import { getMockShelfBooks } from '../common/constants/mocks';
 import { BookshelfList } from '../features/bookshelf-list';
 import { useNavigation, useTheme } from '@react-navigation/native';
 import { BookshelfStackParamList } from '../navigation/navigation.types';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AppColors } from '../common/themes';
 import { IconButton } from '@common/components/icon-button';
+import { useAppSelector } from '../core/store/hooks';
+import { getBooks } from '../core/store/selectors';
 import { ShelfBook } from '@classes/ShelfBook';
 
 type BookshelfNavigationProp = NativeStackNavigationProp<
@@ -16,7 +17,16 @@ type BookshelfNavigationProp = NativeStackNavigationProp<
 // separate component into a feature and leave this as only the screen containing the feature component
 export function BookshelfScreen() {
   const navigation = useNavigation<BookshelfNavigationProp>();
-  const mockBooks = getMockShelfBooks(8) as ShelfBook[];
+  const books = useAppSelector(getBooks);
+
+  const shelfBooks: ShelfBook[] = books.map((book, index) => {
+    const { id, title, author, genre, status, cover } = book;
+    // add id entry to redux
+    // if (!id) {
+    //   throw new Error(`The book ${title} does not have an ID`);
+    // }
+    return new ShelfBook(id || index, title, author, genre, status, cover);
+  });
   const { colors } = useTheme();
   const themedStyles = styles(colors);
 
@@ -27,7 +37,7 @@ export function BookshelfScreen() {
         <IconButton icon="funnel" />
       </View>
       <View style={themedStyles.border} />
-      <BookshelfList books={mockBooks} />
+      <BookshelfList books={shelfBooks} />
       <View style={{ position: 'absolute', right: 24, bottom: 24 }}>
         <IconButton icon="plus" onPress={() => navigation.navigate('Add')} />
       </View>
