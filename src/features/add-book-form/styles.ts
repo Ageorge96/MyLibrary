@@ -16,7 +16,7 @@ export const styles = (colors: AppColors) =>
       width: '100%',
       paddingHorizontal: 6,
       backgroundColor: colors.input,
-      marginBottom: 12,
+      marginBottom: 2,
       borderRadius: 5,
       borderWidth: 2,
       borderColor: colors.secondary,
@@ -43,7 +43,7 @@ export const styles = (colors: AppColors) =>
     },
     navButtonView: {
       flex: 1,
-      alignItems: 'center'
+      alignItems: 'center',
     },
     coverView: {
       height: '80%',

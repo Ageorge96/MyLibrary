@@ -28,7 +28,11 @@ export function AddBookForm() {
   const [page, setPage] = useState<AddBookPages>('details');
   const dispatch = useAppDispatch();
 
-  const { control, handleSubmit } = useForm<AddBookData>({
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<AddBookData>({
     defaultValues: {
       title: '',
       author: '',
@@ -38,6 +42,8 @@ export function AddBookForm() {
       cover: '',
     },
   });
+
+  const onContinue = () => setPage('cover');
 
   const onSubmit = ({
     title,
@@ -55,8 +61,7 @@ export function AddBookForm() {
       bookmark,
       cover,
       category: 'bookshelf',
-    }; //new ShelfBook(8, 1234, title, author, genre, status, cover);
-    // newBook.editBookmark(bookmark);
+    };
     console.log(newBook);
     dispatch(addBook(newBook));
     navigation.goBack();
@@ -66,12 +71,15 @@ export function AddBookForm() {
 
   return (
     <>
-      <FormPagination control={control} />
+      <FormPagination control={control} formErrors={errors} />
 
       <View style={themedStyles.navigationContainer}>
         {page === 'details' ? (
           <View style={themedStyles.navButtonView}>
-            <Button title="Continue" onPress={() => setPage('cover')} />
+            <Button
+              title="Continue"
+              onPress={() => handleSubmit(onContinue)()}
+            />
           </View>
         ) : (
           <>
@@ -79,7 +87,10 @@ export function AddBookForm() {
               <Button title="Back" onPress={() => setPage('details')} />
             </View>
             <View style={themedStyles.navButtonView}>
-              <Button title="Continue" onPress={handleSubmit(onSubmit)} />
+              <Button
+                title="Continue"
+                onPress={() => handleSubmit(onSubmit)()}
+              />
             </View>
           </>
         )}

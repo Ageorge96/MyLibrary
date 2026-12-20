@@ -1,14 +1,15 @@
-import { DefaultTheme as RNTheme, Theme } from "@react-navigation/native";
+import { DefaultTheme as RNTheme, Theme } from '@react-navigation/native';
 
 export type AppColors = Theme['colors'] & {
-    secondary: string;
-    input: string;
-    contrastText: string;
-  }
+  secondary: string;
+  input: string;
+  contrastText: string;
+  error: string;
+};
 
 export type AppTheme = Omit<Theme, 'colors'> & {
   colors: AppColors;
-}
+};
 
 export const DefaultTheme: AppTheme = {
   ...RNTheme,
@@ -21,6 +22,7 @@ export const DefaultTheme: AppTheme = {
     text: '#302E29',
     contrastText: '#FAF4E8',
     input: '#FFFFFF',
+    error: '#FF0000',
   },
 };
 
@@ -53,8 +55,6 @@ export const themeOlive: AppTheme = {
     text: '#292820',
     contrastText: '#ffffff',
     input: '#ffffff',
+    error: '#FF0000',
   },
 };
-
-
-

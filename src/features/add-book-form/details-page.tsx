@@ -7,6 +7,7 @@ import { TextInput } from '@components/text-input';
 import { Controller } from 'react-hook-form';
 import { DropDown } from '@components/drop-downs';
 import { FormPageProps } from './types';
+import { ErrorText } from '@common/components/error-text';
 
 const genreOptions = Object.values(GENRE).map(value => {
   return { label: value, value: value };
@@ -16,7 +17,7 @@ const statusOptions = Object.values(STATUS).map(value => {
   return { label: value, value: value };
 });
 
-export function DetailsFormPage({ control }: FormPageProps) {
+export function DetailsFormPage({ control, formErrors }: FormPageProps) {
   const { colors } = useTheme();
   const themedStyles = styles(colors);
 
@@ -25,23 +26,34 @@ export function DetailsFormPage({ control }: FormPageProps) {
       <Controller
         control={control}
         name="title"
-        rules={{ required: true }}
+        rules={{ required: 'Please enter a title' }}
         render={({ field: { onChange, value } }) => (
-          <TextInput label="Title" value={value} onChangeText={onChange} />
+          <TextInput
+            label="Title"
+            value={value}
+            onChangeText={onChange}
+            error={formErrors?.title}
+          />
         )}
       />
       <Controller
         control={control}
         name="author"
-        rules={{ required: true }}
+        rules={{ required: 'Please enter an author' }}
         render={({ field: { onChange, value } }) => (
-          <TextInput label="Author" value={value} onChangeText={onChange} />
+          <TextInput
+            label="Author"
+            value={value}
+            onChangeText={onChange}
+            error={formErrors?.author}
+          />
         )}
       />
 
       <Controller
         control={control}
         name="genre"
+        rules={{ required: 'Select at least one genre' }}
         render={({ field: { onChange, value } }) => (
           <View style={themedStyles.inputContainer}>
             <Text style={themedStyles.inputLabel}>Genre/s</Text>
@@ -61,6 +73,9 @@ export function DetailsFormPage({ control }: FormPageProps) {
               dropdownPosition="top"
               // inside
             />
+            {formErrors?.genre?.message && (
+              <ErrorText>{formErrors.genre.message}</ErrorText>
+            )}
           </View>
         )}
       />
@@ -82,6 +97,9 @@ export function DetailsFormPage({ control }: FormPageProps) {
       <Controller
         control={control}
         name="bookmark"
+        rules={{
+          validate: value => +value >= 0 || 'Input must be a positive number',
+        }}
         render={({ field: { onChange, value } }) => (
           <TextInput
             label="Bookmark"
@@ -89,6 +107,7 @@ export function DetailsFormPage({ control }: FormPageProps) {
             onChangeText={onChange}
             inputMode="numeric"
             keyboardType="numeric"
+            error={formErrors?.bookmark}
           />
         )}
       />
